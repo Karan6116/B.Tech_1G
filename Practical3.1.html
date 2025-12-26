@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Arithmetic Calculator</title>
+    <link rel="stylesheet" href="Practical3.1.css">
+</head>
+<body>
+    <div class="calculator">
+        <h2>Arithmetic Calculator</h2>
+        
+        <input type="number" id="num1" placeholder="Enter first number">
+        <input type="number" id="num2" placeholder="Enter second number">
+
+        <button onclick="add()">Add (+)</button>
+        <button onclick="subtract()">Subtract (-)</button>
+        <button onclick="multiply()">Multiply (×)</button>
+        <button onclick="divide()">Divide (÷)</button>
+
+        <div id="result">Result: 0</div>
+    </div>
+
+    <script>
+        function add() {
+            var num1 = parseFloat(document.getElementById('num1').value);
+            var num2 = parseFloat(document.getElementById('num2').value);
+            var result = num1 + num2;
+            document.getElementById('result').innerText = 'Result: ' + result;
+        }
+
+        function subtract() {
+            var num1 = parseFloat(document.getElementById('num1').value);
+            var num2 = parseFloat(document.getElementById('num2').value);
+            var result = num1 - num2;
+            document.getElementById('result').innerText = 'Result: ' + result;
+        }
+
+        function multiply() {
+            var num1 = parseFloat(document.getElementById('num1').value);
+            var num2 = parseFloat(document.getElementById('num2').value);
+            var result = num1 * num2;
+            document.getElementById('result').innerText = 'Result: ' + result;
+        }
+
+        function divide() {
+            var num1 = parseFloat(document.getElementById('num1').value);
+            var num2 = parseFloat(document.getElementById('num2').value);
+            if (num2 === 0) {
+                document.getElementById('result').innerText = 'Error: Cannot divide by zero';
+            } else {
+                var result = num1 / num2;
+                document.getElementById('result').innerText = 'Result: ' + result;
+            }
+        }
+    </script>
+</body>
+</html>
